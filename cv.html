@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wyatt Jacobs – Online CV</title>
+  <meta name="description" content="Online CV of Wyatt Jacobs, aspiring software developer.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #eef1f4;
+      --card: #ffffff;
+      --ink: #15232e;
+      --muted: #55646f;
+      --side: #12303a;
+      --side-text: #e6eef1;
+      --accent: #e0a526;
+      --line: #cfd8de;
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      background: var(--side);
+      color: var(--side-text);
+      padding: 3rem 2rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .portrait {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      background: #1d4553;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .sidebar h1 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      line-height: 1.1;
+      margin: 0 0 .4rem;
+    }
+    .role { margin: 0 0 2rem; color: #b9cdd4; }
+
+    .sidebar h2 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      margin: 0 0 .75rem;
+      color: var(--accent);
+    }
+
+    .contact { list-style: none; margin: 0 0 2rem; padding: 0; }
+    .contact li { margin-bottom: .6rem; overflow-wrap: anywhere; }
+    .contact span { display: block; font-size: .875rem; color: #b9cdd4; }
+    .contact a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+    /* ---------- Main ---------- */
+    main { padding: 3.5rem clamp(1.5rem, 5vw, 4.5rem); max-width: 56rem; }
+
+    section { margin-bottom: 3.25rem; }
+
+    main h2 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      margin: 0 0 1.25rem;
+      padding-bottom: .5rem;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+
+    .about p { max-width: 62ch; margin: 0 0 1rem; }
+
+    /* Skills */
+    .skill-group { margin-bottom: 1.25rem; }
+    .skill-group h3 { font-size: 1rem; margin: 0 0 .5rem; color: var(--muted); font-weight: 600; }
+    .skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skills li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .3rem .8rem;
+      font-weight: 500;
+      font-size: .95rem;
+    }
+
+    /* Timeline (education and work are chronological) */
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; margin-bottom: 2rem; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.75rem - 7px);
+      top: .55rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper);
+    }
+    .timeline h3 { margin: 0; font-size: 1.15rem; }
+    .timeline .where { margin: 0; color: var(--muted); }
+    .timeline .when { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }
+    .timeline ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+    .timeline p.desc { margin: 0; max-width: 62ch; }
+
+    /* Articles */
+    .articles { list-style: none; margin: 0; padding: 0; }
+    .articles li { margin-bottom: .75rem; }
+    .articles a { font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    footer { padding: 1.5rem 0 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 2.5rem 1.5rem; }
+      main { padding-top: 2.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- ===== Sidebar: identity and contact details ===== -->
+    <header class="sidebar">          
+      <div class="portrait">
+        <img src="me.jpg" alt="Photo of Wyatt Jacobs">       
+      </div>             
+
+      <h1>Wyatt Jacobs</h1>
+      <p class="role">Aspiring Software Developer</p>
+
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><span>Phone</span><a href="tel:+628334243">+62 833 4243</a></li>
+        <li><span>Email</span><a href="mailto:wyatt.jacobs14@example.com">wyatt.jacobs14@example.com</a></li>
+        <li><span>Location</span>Cape Town, South Africa</li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/wyatt-jacobs-7187b726a/" target="_blank" rel="noopener">linkedin.com/in/wyatt-jacobs</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Wyatt-Jacobs" target="_blank" rel="noopener">github.com/Wyatt-Jacobs</a></li>
+      </ul>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main>
+
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p>
+          I'm Wyatt, a student and currently
+          building my skills in software development through the HyperionDev bootcamp.
+          I enjoy turning a blank page into something that works and that people find useful.
+        </p>
+        <p>
+          So far I've built static websites with HTML and CSS, small Python programs, and full Django projects.
+          Outside of coding I love playing padel, which has taught me discipline, patience and consistency.
+        </p>
+        <p>
+          My goal is to start my career as a junior software engineer and keep learning
+          from experienced teams. I'm motivated by solving problems and learning new 
+          programming languages and techniques.
+        </p>
+      </section>
+
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills and competencies</h2>
+
+        <div class="skill-group">
+          <h3>Technical</h3>
+          <ul class="skills">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Git and GitHub</li>
+            <li>Python</li>
+            <li>C#</li>
+            <li>Java</li>
+            <li>SQL</li>
+            <li>Django</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Professional</h3>
+          <ul class="skills">
+            <li>Problem solving</li>
+            <li>Communication</li>
+            <li>Teamwork</li>
+            <li>Time management</li>
+            <li>Resilience</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="edu-title">
+        <h2 id="edu-title">Education</h2>
+        <ul class="timeline">
+          <li>
+            <h3>Software Engineering Bootcamp</h3>
+            <p class="where">HyperionDev</p>
+            <p class="when">[2026] – Present</p>
+            <p class="desc">Learning front-end fundamentals, Python and version control with hands-on projects.</p>
+          </li>
+          <li>
+            <h3>[Bcom Information Systems]</h3>
+            <p class="where">[UCT]</p>
+            <p class="when">[2025] – [2028]</p>
+            <p class="desc">Database management, python and information system fundementals.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="work-title">
+        <h2 id="work-title">Work experience</h2>
+        <ul class="timeline">
+          <li>
+            <h3>Pizza Delivery</h3>
+            <p class="where">Butlers Pizza</p>
+            <p class="when">2025 – Present</p>
+            <ul>
+              <li>Number 1 in drivers league for most hours worked in a month (167)</li>
+              <li>Assisted with development of drivers shift assignement application</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        &copy; 2026 Wyatt Jacobs. Built with HTML and CSS, hosted on GitHub Pages.
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
